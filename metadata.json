@@ -1,0 +1,6 @@
+{
+  "name": "খুচরা হিসাব",
+  "description": "দৈনন্দিন খুচরা খরচ, চাকরিজীবী ও ব্যবসায়ীদের আয়-ব্যয় এবং ৬ মাসের হিসাব সংরক্ষণের অ্যাপ।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

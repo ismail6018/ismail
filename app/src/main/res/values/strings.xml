@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">খুচরা হিসাব</string>
+    <string name="app_tagline">প্রতিদিনের খুচরা খরচ, বেতন ও ব্যবসার সংসার হিসাব</string>
+    <string name="sign_in_with_google">গুগল দিয়ে শুরু করুন</string>
+    <string name="nav_today">আজকের হিসাব</string>
+    <string name="nav_history">৬ মাসের হিসাব</string>
+    <string name="nav_recovery">রিকভারি</string>
+    <string name="nav_profile">প্রোফাইল</string>
+    <string name="cd_app_logo">খুচরা হিসাব লোগো</string>
+    <string name="cd_welcome_banner">খুচরা হিসাব ব্যানার</string>
+    <string name="cd_add_expense">নতুন খরচ যোগ করুন</string>
+    <string name="cd_add_income">টাকা যোগ করুন</string>
+    <string name="cd_lock_app">অ্যাপ লক করুন</string>
+    <string name="cd_delete_entry">হিসাব মুছে ফেলুন</string>
+    <string name="cd_edit_entry">হিসাব পরিবর্তন করুন</string>
+    <string name="cd_restore_entry">হিসাব ফিরিয়ে আনুন</string>
+    <string name="cd_call_admin">অ্যাডমিনকে কল করুন</string>
+    <string name="cd_backspace">মুছুন</string>
+</resources>

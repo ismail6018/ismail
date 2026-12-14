@@ -1,0 +1,259 @@
+{
+  "entities": {
+    "SupportConfig": {
+      "title": "SupportConfig",
+      "description": "Public admin helpline and data recovery contact settings managed by the app admin.",
+      "type": "object",
+      "properties": {
+        "adminName": {
+          "type": "string",
+          "description": "Display name of the app administrator."
+        },
+        "adminPhone": {
+          "type": "string",
+          "description": "Admin helpline mobile number shown to users for PIN reset or recovery support."
+        },
+        "recoveryMessage": {
+          "type": "string",
+          "description": "Short Bengali instructions shown on the recovery screen."
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "UID of the admin who last updated support config."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when last updated."
+        }
+      },
+      "required": [
+        "adminName",
+        "adminPhone",
+        "recoveryMessage",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile containing mobile number, occupation mode, monthly budget, and salted SHA-256 6-digit PIN hash.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID."
+        },
+        "fullName": {
+          "type": "string",
+          "description": "User full name."
+        },
+        "mobileNumber": {
+          "type": "string",
+          "description": "Registered mobile number."
+        },
+        "accountType": {
+          "type": "string",
+          "enum": ["JOB", "BUSINESS", "GENERAL"],
+          "description": "User profile mode: salaried job holder, business owner, or general."
+        },
+        "monthlyBudget": {
+          "type": "number",
+          "description": "Monthly salary or household budget allocation in BDT."
+        },
+        "pinHash": {
+          "type": "string",
+          "description": "Salted SHA-256 hex digest of the 6-digit numeric PIN (empty string only when reset is approved)."
+        },
+        "pinSalt": {
+          "type": "string",
+          "description": "Random hex salt used to hash the 6-digit PIN."
+        },
+        "pinResetApproved": {
+          "type": "boolean",
+          "description": "Flag set by admin allowing user to configure a new 6-digit PIN."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when last updated."
+        }
+      },
+      "required": [
+        "userId",
+        "fullName",
+        "mobileNumber",
+        "accountType",
+        "monthlyBudget",
+        "pinHash",
+        "pinSalt",
+        "pinResetApproved",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TransactionEntry": {
+      "title": "TransactionEntry",
+      "description": "Daily petty expense, household expense, salary, or business income entry stored for 6+ months with soft-delete support.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["EXPENSE", "INCOME"],
+          "description": "Whether the entry is an expense or added money/income."
+        },
+        "bucket": {
+          "type": "string",
+          "enum": ["DAILY", "HOUSEHOLD", "PERSONAL", "BUSINESS"],
+          "description": "Ledger bucket such as daily petty expense, household, personal, or business."
+        },
+        "category": {
+          "type": "string",
+          "description": "Category code (e.g., BAZAR, TRANSPORT, HOUSEHOLD, SALARY, BUSINESS_INCOME)."
+        },
+        "amount": {
+          "type": "number",
+          "description": "Transaction amount in Taka (BDT)."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional note describing what the money was spent on or received from."
+        },
+        "monthKey": {
+          "type": "string",
+          "description": "YYYY-MM string used for 6-month grouping and reporting."
+        },
+        "entryDateMillis": {
+          "type": "integer",
+          "description": "Epoch milliseconds of the transaction date."
+        },
+        "deleted": {
+          "type": "boolean",
+          "description": "Soft-delete flag allowing recovery from the trash bin."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when last updated."
+        }
+      },
+      "required": [
+        "userId",
+        "type",
+        "bucket",
+        "category",
+        "amount",
+        "note",
+        "monthKey",
+        "entryDateMillis",
+        "deleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RecoveryRequest": {
+      "title": "RecoveryRequest",
+      "description": "User-submitted support request for forgotten 6-digit PIN reset or deleted ledger recovery handled by admin.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Requesting user's Firebase Auth UID."
+        },
+        "userName": {
+          "type": "string",
+          "description": "Name of the user submitting the request."
+        },
+        "mobileNumber": {
+          "type": "string",
+          "description": "Mobile number of the user for admin verification."
+        },
+        "requestType": {
+          "type": "string",
+          "enum": ["PIN_RESET", "DATA_RECOVERY", "OTHER"],
+          "description": "Type of recovery support requested."
+        },
+        "message": {
+          "type": "string",
+          "description": "Details provided by the user."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["PENDING", "RESOLVED", "REJECTED"],
+          "description": "Ticket resolution status managed by the admin."
+        },
+        "adminNote": {
+          "type": "string",
+          "description": "Response note added by the admin."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when last updated."
+        }
+      },
+      "required": [
+        "userId",
+        "userName",
+        "mobileNumber",
+        "requestType",
+        "message",
+        "status",
+        "adminNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/app_config/{configId}": {
+      "schema": {
+        "$ref": "#/entities/SupportConfig"
+      },
+      "description": "Singleton support document (/app_config/support) holding the admin recovery phone number."
+    },
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "User profile, occupation mode, monthly budget, and hashed 6-digit PIN."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": {
+        "$ref": "#/entities/TransactionEntry"
+      },
+      "description": "User's daily petty expenses, household expenses, salary, and business income records retained for 6+ months."
+    },
+    "/recovery_requests/{requestId}": {
+      "schema": {
+        "$ref": "#/entities/RecoveryRequest"
+      },
+      "description": "PIN reset and deleted data recovery requests reviewed by the app admin."
+    }
+  }
+}
